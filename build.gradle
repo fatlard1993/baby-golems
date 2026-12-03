@@ -22,9 +22,13 @@ apply from: file("../pandorical/gametest.gradle")
 // down here: a pinned name kept compiling green against the jar an old build left behind. Null when
 // that mod is not checked out beside this one. One that is checked out but not built stops the build
 // if this one compiles against it, and is left out if only the tests run it.
-def siblingJar = { String name, boolean compiledAgainst ->
-	def properties = file("../${name}/gradle.properties")
+//
+// Each is called with its gradle.properties path written out in full: the suite's release script
+// finds which siblings to clone and build by searching this file for those paths.
+def siblingJar = { String path, boolean compiledAgainst ->
+	def properties = file(path)
 	if (!properties.exists()) return null
+	def name = properties.parentFile.name
 	def props = new Properties()
 	properties.withInputStream { props.load(it) }
 	def jarName = props.getProperty("mod_id") ?: props.getProperty("archives_base_name")
@@ -40,7 +44,7 @@ def siblingJar = { String name, boolean compiledAgainst ->
 
 dependencies {
 	// Optional: block-tip integration, compile-only and never bundled.
-	def blockTip = siblingJar("block-tip", true)
+	def blockTip = siblingJar("../block-tip/gradle.properties", true)
 	if (blockTip != null) {
 		compileOnly files(blockTip)
 		// The tests read the card through block-tip itself, so they see what a player would.
@@ -49,7 +53,7 @@ dependencies {
 	}
 	// Gold golems breed too when gold-golem is installed. Nothing here names its classes, so it is
 	// only on the tests' runtime, where they check a gold golem pair breeds.
-	def goldGolem = siblingJar("gold-golem", false)
+	def goldGolem = siblingJar("../gold-golem/gradle.properties", false)
 	if (goldGolem != null) gametestRuntimeOnly files(goldGolem)
 
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
