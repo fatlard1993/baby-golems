@@ -3,6 +3,9 @@
 		"Golems breed: give two grown ones a block of their metal. Their baby grows only as you feed it ingots, nine for a copper golem and twenty-four for an iron or gold one."
 	],
 	"versions": {
+		"1.1.0": [
+			"Baby golems are baby shaped: a big head on a short body, with stubby arms and legs, filling out into a grown golem's shape as they are fed. Seen by players with Pandorical."
+		],
 		"1.0.0": [
 			"Iron and copper golems breed on a block of their metal, and gold golems too where Gold Golem is installed.",
 			"A golem's spawn egg used on a golem of its kind hatches a baby.",

@@ -33,6 +33,7 @@ need nothing.
 | `Babies` | who is a baby (`FED`, saved: ingots so far), the size for that, growing up, the room check |
 | `Gentle` | a baby's two goals, fleeing when hurt and keeping from monsters, added and taken away |
 | `Feeding` | the right click: block to love, ingot to growth, egg to a hatchling, refusals |
+| `Shapes` | the baby shape: a Pandorical model of part transforms for every ingot fed, made and registered as the server starts |
 
 A baby is a golem with the `FED` attachment. Its size is one modifier, id
 `baby_size`, `ADD_MULTIPLIED_BASE`, on scale, max health and attack damage
@@ -46,6 +47,18 @@ copper golem's does. A brain without that memory ignores it.
 The spawn egg is answered in `Feeding` before the game's own egg path, which
 creates the offspring, asks `setBaby(true)`, and gives up when `isBaby()` is
 still false, as it always is for a golem.
+
+A baby's shape is Pandorical part transforms over the golem's own model:
+each top-level part resized, and moved so the soles stay on the ground and
+each part still meets the one below it. `Shapes.solve` works the offsets out
+from where the game builds each part (`Shapes.IRON`, `Shapes.COPPER`, and for
+the gold golem, read from gold-golem's own body model, which its babies' models
+copy and add transforms to). The copper golem's head and arms hang off its
+body, so only its legs shorten. One model per ingot fed, `baby_<golem>_<fed>`,
+built in memory and registered as assets on `SERVER_STARTING`, after every mod
+has started, because gold-golem's body is read from what it registered. A baby
+shape stands shorter than a grown one at the same scale, so each is drawn
+larger by exactly that, which puts its head at the top of its hitbox.
 
 A baby takes no target because `MobMixin` refuses `Mob.setTarget` for one:
 every way a golem picks a fight ends in that call.
@@ -107,6 +120,10 @@ missing.
   egg's name, is player made, and uses the egg up; another kind's egg there
   hatches nothing.
 
+- **BabiesLookLikeBabies** - for each kind, the client is told to draw a
+  newborn with its newborn model, one fed once with the next, and a grown one
+  with nothing; the first and last models are on the client to read.
+
 - **GolemsPictured** - the README's two pictures, taken only with
   `-Ppictures`, which also copies them into `screenshots/`: every kind
   newborn, half grown and grown (`baby-golems`), and the block-tip card on a
@@ -118,9 +135,9 @@ xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest -Ptest.level
 
 ## What to check by hand
 
-- **How a baby looks.** The scale is tested; whether a half-size golem
-  looks right, and how a growing one reads ingot by ingot, is a matter of
-  looking.
+- **How a baby looks.** The scale and which model is drawn are tested;
+  whether the shape looks right, how a growing one reads ingot by ingot, and
+  how a baby walks in it, are a matter of looking.
 - **Breeding in the open.** The tests breed in walled yards. A copper golem
   busy with its chests, or an iron golem patrolling a village, has its own
   business, and a pair that never reaches each other in thirty seconds falls

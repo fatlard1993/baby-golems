@@ -8,7 +8,7 @@ Golems breed. Give two grown ones a block of their metal and they walk together 
 
 A golem has always been something you build, never something that comes from another golem. This lets the ones you have make more, the way animals do, at a price in metal: a block to each parent, then a baby that stays small until it has eaten its way to full size.
 
-Server-side. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw.
+Server-side. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw. A player with Pandorical sees more, a baby's shape as well as its size.
 
 ## Which Golems
 
@@ -65,6 +65,12 @@ With [block-tip](https://github.com/fatlard1993/block-tip) installed, the card c
 ![Looking at a half-grown baby iron golem with an iron ingot in hand: the card reads Baby Iron Golem, Fed 12/24 Iron Ingots, with a green bar half full over its health, between a newborn and a grown one](screenshots/baby-golem-card.png)
 
 Without it, feeding a baby says how far along it is above your hotbar.
+
+## Baby Shaped
+
+A baby is not a grown golem shrunk. Like a baby animal it has a big head on a short, narrow body, with stubby arms and legs, and fills out into its kind's own shape as it grows: slowly at first, so one halfway to its size still looks like a baby, then faster over the last ingots. It is the golem's own model with its parts resized, so it keeps its texture, its cracks, its flower and every way it moves.
+
+This is drawn by Pandorical, so a player needs Pandorical installed to see it. Without it a player sees the baby at its true size, in a grown golem's shape.
 
 ## None Of Them Is A New Mob
 
