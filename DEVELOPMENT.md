@@ -111,7 +111,7 @@ missing.
   block-tip at the start and one ingot from the end.
 - **BabiesAreGentle** - beside an unhurtable zombie that stands still, a grown
   iron golem targets it and a baby, struck by it, does not, and backs away
-  (it prints how far). A baby gold golem has no gilt, takes no target, does
+  (it prints the furthest it got). A baby gold golem has no gilt, takes no target, does
   not mend the hurt villager beside it where a grown one mends its own, and
   refuses a gold nugget.
 
