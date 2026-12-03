@@ -62,8 +62,15 @@ public final class BabiesAreGentle implements FabricClientGameTest {
 				return new int[] {baby.getId(), babysZombie.getId(), adult.getId(), adultsZombie.getId(),
 					goldBaby.getId(), nearBaby.getId(), goldAdult.getId(), nearAdult.getId()};
 			});
+			// The furthest it gets, not where it is at the end: it flees to a random spot, and in a yard
+			// three wide a spot can lie back past the zombie once it has run.
 			double start = Kit.ask(session, server -> distance(server.overworld(), ids[0], ids[1]));
-			session.waitTicks(120);
+			double furthest = start;
+			for (int i = 0; i < 12; i++) {
+				session.waitTicks(10);
+				furthest = Math.max(furthest, Kit.ask(session, server -> distance(server.overworld(), ids[0], ids[1])));
+			}
+			double fled = furthest;
 
 			Kit.ask(session, server -> {
 				ServerLevel level = server.overworld();
@@ -71,9 +78,8 @@ public final class BabiesAreGentle implements FabricClientGameTest {
 				Mob adult = (Mob) level.getEntity(ids[2]);
 				check(adult.getTarget() == level.getEntity(ids[3]), "the grown iron golem did not go for its zombie: " + adult.getTarget());
 				check(baby.getTarget() == null, "a baby iron golem took a target: " + baby.getTarget());
-				double now = distance(level, ids[0], ids[1]);
-				System.out.println("[baby-golems test] baby kept from the zombie: " + start + " -> " + now + " blocks");
-				check(now > start + 1, "a baby iron golem did not keep away from a zombie: " + start + " -> " + now);
+				System.out.println("[baby-golems test] baby kept from the zombie: " + start + " -> " + fled + " blocks at most");
+				check(fled > start + 1, "a baby iron golem did not keep away from a zombie: " + start + " -> " + fled + " at most");
 
 				Mob goldBaby = (Mob) level.getEntity(ids[4]);
 				check(gilt(goldBaby) == 0, "a baby gold golem has " + gilt(goldBaby) + " gilt");
