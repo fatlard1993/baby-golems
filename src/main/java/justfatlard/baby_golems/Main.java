@@ -24,6 +24,7 @@ public class Main implements ModInitializer {
 	public void onInitialize() {
 		Feeding.register();
 		ServerTickEvents.END_LEVEL_TICK.register(Love::tick);
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> Shapes.register());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Love.forgetAll());
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity instanceof Mob mob && Babies.is(mob)) {

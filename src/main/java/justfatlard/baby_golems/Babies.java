@@ -98,6 +98,7 @@ public final class Babies {
 		}
 		if (golem.getHealth() > golem.getMaxHealth()) golem.setHealth(golem.getMaxHealth());
 		golem.refreshDimensions();
+		Shapes.dress(golem, Kind.of(golem), fed(golem));
 	}
 
 	/** Grown: no longer a baby, and its own full size. */
@@ -109,6 +110,7 @@ public final class Babies {
 			if (instance != null) instance.removeModifier(SIZE);
 		}
 		golem.refreshDimensions();
+		Shapes.undress(golem);
 	}
 
 	/**
