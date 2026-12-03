@@ -2,6 +2,8 @@
 
 Golems breed. Give two grown ones a block of their metal and they walk together and make a baby, which grows only as you feed it ingots.
 
+![Iron, copper and gold golems in three groups, each a newborn, a half-grown baby and a grown one standing side by side, smallest to largest](screenshots/baby-golems.png)
+
 ## What This Mod Does
 
 A golem has always been something you build, never something that comes from another golem. This lets the ones you have make more, the way animals do, at a price in metal: a block to each parent, then a baby that stays small until it has eaten its way to full size.
@@ -59,6 +61,8 @@ It still oxidizes, but it never sets into a statue the way a fully oxidized copp
 ## Looking At One
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, the card calls it a baby (**Baby Iron Golem**, **Baby Copper Golem**, **Baby Gold Golem**), draws how far it has grown as a green bar over its health, the green the card uses for a growing crop, and says how many ingots that is: **Fed 12/24 Iron Ingots**. A golem somebody has named keeps its name.
+
+![Looking at a half-grown baby iron golem with an iron ingot in hand: the card reads Baby Iron Golem, Fed 12/24 Iron Ingots, with a green bar half full over its health, between a newborn and a grown one](screenshots/baby-golem-card.png)
 
 Without it, feeding a baby says how far along it is above your hotbar.
 

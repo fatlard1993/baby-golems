@@ -107,6 +107,15 @@ missing.
   egg's name, is player made, and uses the egg up; another kind's egg there
   hatches nothing.
 
+- **GolemsPictured** - the README's two pictures, taken only with
+  `-Ppictures`, which also copies them into `screenshots/`: every kind
+  newborn, half grown and grown (`baby-golems`), and the block-tip card on a
+  half-grown baby iron golem with an ingot in hand (`baby-golem-card`).
+
+```
+xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest -Ptest.level=full -Ppictures
+```
+
 ## What to check by hand
 
 - **How a baby looks.** The scale is tested; whether a half-size golem
