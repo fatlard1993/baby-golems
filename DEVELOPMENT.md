@@ -32,7 +32,7 @@ need nothing.
 | `Love` | who is in love (in memory, thirty seconds), pairing, walking together, the birth, the cooldown (`READY_AT`, saved) |
 | `Babies` | who is a baby (`FED`, saved: ingots so far), the size for that, growing up, the room check |
 | `Gentle` | a baby's two goals, fleeing when hurt and keeping from monsters, added and taken away |
-| `Feeding` | the right click: block to love, ingot to growth, refusals |
+| `Feeding` | the right click: block to love, ingot to growth, egg to a hatchling, refusals |
 
 A baby is a golem with the `FED` attachment. Its size is one modifier, id
 `baby_size`, `ADD_MULTIPLIED_BASE`, on scale, max health and attack damage
@@ -42,6 +42,10 @@ grown one. The modifier is said again on every load.
 Walking together asks both ways a golem can be told to move: its navigation,
 which the iron golem's goals follow, and its brain's `WALK_TARGET`, which the
 copper golem's does. A brain without that memory ignores it.
+
+The spawn egg is answered in `Feeding` before the game's own egg path, which
+creates the offspring, asks `setBaby(true)`, and gives up when `isBaby()` is
+still false, as it always is for a golem.
 
 A baby takes no target because `MobMixin` refuses `Mob.setTarget` for one:
 every way a golem picks a fight ends in that call.
@@ -97,6 +101,11 @@ missing.
   (it prints how far). A baby gold golem has no gilt, takes no target, does
   not mend the hurt villager beside it where a grown one mends its own, and
   refuses a gold nugget.
+
+- **EggsHatchBabies** - for each kind, its spawn egg used on a grown one
+  hatches one newborn beside it at half scale and full health, takes the
+  egg's name, is player made, and uses the egg up; another kind's egg there
+  hatches nothing.
 
 ## What to check by hand
 

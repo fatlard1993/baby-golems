@@ -7,13 +7,16 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -57,6 +60,20 @@ public final class Babies {
 	/** Its size against a grown one's, this far grown. */
 	public static float sizeAt(float grown) {
 		return NEWBORN + (1F - NEWBORN) * grown;
+	}
+
+	/**
+	 * A newborn of {@code parent}'s kind, standing where it stands, finished spawning but not yet
+	 * added to the level. Bred or hatched, it is made by a player, as a built golem is: it never
+	 * turns on one, and a village does not count it among the golems it raised.
+	 */
+	static @Nullable Mob newbornBeside(ServerLevel level, Mob parent, EntitySpawnReason reason) {
+		if (!(parent.getType().create(level, reason) instanceof Mob baby)) return null;
+		baby.snapTo(parent.getX(), parent.getY(), parent.getZ(), parent.getYRot(), 0F);
+		baby.finalizeSpawn(level, level.getCurrentDifficultyAt(parent.blockPosition()), reason, null);
+		if (baby instanceof IronGolem iron) iron.setPlayerCreated(true);
+		born(baby);
+		return baby;
 	}
 
 	/** Makes a newborn of this golem, at full health for its size. */

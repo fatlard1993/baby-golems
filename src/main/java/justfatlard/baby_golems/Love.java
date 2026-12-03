@@ -12,13 +12,11 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
-import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.jspecify.annotations.Nullable;
 
@@ -132,14 +130,8 @@ public final class Love {
 		mother.setAttached(READY_AT, ready);
 		father.setAttached(READY_AT, ready);
 
-		Entity created = mother.getType().create(level, EntitySpawnReason.BREEDING);
-		if (!(created instanceof Mob baby)) return;
-		baby.snapTo(mother.getX(), mother.getY(), mother.getZ(), mother.getYRot(), 0F);
-		baby.finalizeSpawn(level, level.getCurrentDifficultyAt(mother.blockPosition()), EntitySpawnReason.BREEDING, null);
-		// Bred is made by a player, as built is: it never turns on one, and a village does not
-		// count it among the golems it raised.
-		if (baby instanceof IronGolem iron) iron.setPlayerCreated(true);
-		Babies.born(baby);
+		Mob baby = Babies.newbornBeside(level, mother, EntitySpawnReason.BREEDING);
+		if (baby == null) return;
 		level.addFreshEntityWithPassengers(baby);
 
 		hearts(level, baby, 7);

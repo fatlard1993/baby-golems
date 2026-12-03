@@ -26,7 +26,9 @@ A pair has to be of one kind: an iron golem and a gold golem in love side by sid
 
 The block is used up, unless you are in creative. A golem already in love, on its cooldown, or still a baby takes no block.
 
-A bred iron or gold golem counts as player made, the same as one you built: it never turns on a player, and a village does not count it among the golems it raised.
+**Use a golem's spawn egg on a golem of its kind** and a newborn hatches beside it, the way an egg used on an animal hatches a baby animal. A name given to the egg goes to the baby. Without this mod an egg used that way does nothing to a golem, because the game only hatches babies of mobs that already have them.
+
+A bred or hatched iron or gold golem counts as player made, the same as one you built: it never turns on a player, and a village does not count it among the golems it raised.
 
 ## Growing Up
 

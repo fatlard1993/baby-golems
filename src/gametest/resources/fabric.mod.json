@@ -11,7 +11,8 @@
 			"justfatlard.baby_golems.gametest.SmokeTest",
 			"justfatlard.baby_golems.gametest.GolemsBreed",
 			"justfatlard.baby_golems.gametest.BabiesGrow",
-			"justfatlard.baby_golems.gametest.BabiesAreGentle"
+			"justfatlard.baby_golems.gametest.BabiesAreGentle",
+			"justfatlard.baby_golems.gametest.EggsHatchBabies"
 		]
 	},
 	"depends": {

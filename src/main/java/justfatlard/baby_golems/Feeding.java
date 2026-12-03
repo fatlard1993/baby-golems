@@ -8,15 +8,17 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 
 /**
- * What a golem does with what it is handed: a block of its metal puts a grown one in love, and an
- * ingot of it grows a baby.
+ * What a golem does with what it is handed: a block of its metal puts a grown one in love, an
+ * ingot of it grows a baby, and its spawn egg hatches one.
  *
  * <p>Ahead of the golem's own use of the item, so an iron ingot given to a baby iron golem grows it
  * rather than only mending it, and a gold ingot does the same for a baby gold golem. Given to a grown
@@ -37,6 +39,9 @@ final class Feeding {
 
 		// Answered as SUCCESS_SERVER, which has the server swing the player's arm: a client without
 		// this mod predicted nothing for these items and would not swing it on its own.
+		if (held.getItem() instanceof SpawnEggItem && SpawnEggItem.spawnsEntity(held, golem.getType())) {
+			return hatch(server, player, golem, held);
+		}
 		if (kind.breedsWith().test(held)) {
 			if (!Love.canFallInLove(golem)) return InteractionResult.PASS;
 			held.consume(1, player);
@@ -51,6 +56,20 @@ final class Feeding {
 			return InteractionResult.FAIL;
 		}
 		return InteractionResult.PASS;
+	}
+
+	/**
+	 * A spawn egg used on a golem of its kind hatches a newborn beside it, as an egg used on an animal
+	 * does. The game's own egg path asks the offspring to be a baby, which a golem has no way to
+	 * say yes to, so it hatches nothing; this answers first.
+	 */
+	private static InteractionResult hatch(ServerLevel level, Player player, Mob golem, ItemStack egg) {
+		Mob baby = Babies.newbornBeside(level, golem, EntitySpawnReason.SPAWN_ITEM_USE);
+		if (baby == null) return InteractionResult.PASS;
+		baby.applyComponentsFromItemStack(egg);
+		level.addFreshEntityWithPassengers(baby);
+		egg.consume(1, player);
+		return InteractionResult.SUCCESS_SERVER;
 	}
 
 	/**
