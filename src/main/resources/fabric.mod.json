@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "baby-golems-justfatlard",
+	"version": "${version}",
+	"name": "Baby Golems",
+	"description": "Golems breed on a block of their metal, and their babies grow on its ingots",
+	"authors": [
+		"justfatlard"
+	],
+	"contact": {
+		"homepage": "https://github.com/fatlard1993/baby-golems",
+		"sources": "https://github.com/fatlard1993/baby-golems",
+		"issues": "https://github.com/fatlard1993/baby-golems/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/baby-golems-justfatlard/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"justfatlard.baby_golems.Main"
+		]
+	},
+	"mixins": [
+		"baby-golems-justfatlard.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loaderVersion}",
+		"minecraft": "${minecraftDependency}",
+		"java": ">=25",
+		"pandorical": ">=15.13.0",
+		"fabric-api": "${fabricApiVersion}"
+	},
+	"suggests": {
+		"block-tip": ">=1.2.0",
+		"gold-golem-justfatlard": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.donate": "https://github.com/sponsors/fatlard1993"
+			}
+		}
+	}
+}

@@ -1,0 +1,79 @@
+# Baby Golems
+
+Golems breed. Give two grown ones a block of their metal and they walk together and make a baby, which grows only as you feed it ingots.
+
+## What This Mod Does
+
+A golem has always been something you build, never something that comes from another golem. This lets the ones you have make more, the way animals do, at a price in metal: a block to each parent, then a baby that stays small until it has eaten its way to full size.
+
+Server-side. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw.
+
+## Which Golems
+
+| Golem | Breeds on | Grows on | Ingots to grow |
+|---|---|---|---|
+| Iron Golem | a block of iron | iron ingots | 24 |
+| Copper Golem | a block of copper, any weathering, waxed or not | copper ingots | 9 |
+| Gold Golem | a block of gold | gold ingots | 24 |
+
+The gold golem is [Gold Golem](https://github.com/fatlard1993/gold-golem)'s, and breeds wherever that mod is installed too. Without it, nothing about this mod changes.
+
+A pair has to be of one kind: an iron golem and a gold golem in love side by side make nothing.
+
+## Breeding
+
+**Use a block of the golem's metal on a grown one** and it falls in love, as an animal fed its food does: hearts over its head, for thirty seconds. Two of a kind in love within eight blocks of each other walk together and make a baby. Then neither breeds again for five minutes, and the pair drops a little experience, as animals do.
+
+The block is used up, unless you are in creative. A golem already in love, on its cooldown, or still a baby takes no block.
+
+A bred iron or gold golem counts as player made, the same as one you built: it never turns on a player, and a village does not count it among the golems it raised.
+
+## Growing Up
+
+**A baby does not grow by itself.** It is born at half a grown one's size, with half its health and half its strength, and stays that way until it is fed.
+
+**Use an ingot of its metal on it** and it grows a step: a little bigger, a little stronger, and a quarter of its health mended, which is what an iron ingot does for an iron golem. The step is the same size for every ingot, so a baby iron golem twelve ingots in is exactly halfway between a newborn and a grown one. The last ingot makes it a grown golem, at its kind's full size, with its kind's full health.
+
+An iron ingot given to a baby iron golem grows it instead of only mending it, and the same goes for gold. Given to a grown one, an ingot mends it as it always has.
+
+**A baby with no room to grow refuses the ingot.** Under a ceiling or against a wall it would grow into the blocks and suffocate, so it keeps its size and you keep the ingot, and it says so.
+
+## A Baby Does Not Fight
+
+A baby golem is passive. It takes no target of any kind: a baby iron golem does not hunt monsters, defend its village or hit back when struck, and a baby gold golem fights nothing either. It keeps away from monsters that come within ten blocks, and runs when it is hurt, the way a baby animal does.
+
+Zombies still go after iron golems, babies included, which is what the running is for.
+
+Growing up gives it its kind's nature back.
+
+## A Baby Gold Golem Has No Gilt
+
+A gold golem mends the hurt around it by spending its gilt. A baby has none: it mends nobody, earns none back, and refuses gold nuggets and golden carrots, since it has nothing to top up. Once grown it starts holding gilt like any other, beginning from empty, so feed it if you want it mending straight away.
+
+## A Baby Copper Golem Never Becomes a Statue
+
+It still oxidizes, but it never sets into a statue the way a fully oxidized copper golem can. A statue keeps only a golem's name, so the one that came back out of it under an axe would be a grown golem, and every ingot fed to the baby would be lost.
+
+## Looking At One
+
+With [block-tip](https://github.com/fatlard1993/block-tip) installed, the card calls it a baby (**Baby Iron Golem**, **Baby Copper Golem**, **Baby Gold Golem**), draws how far it has grown as a green bar over its health, the green the card uses for a growing crop, and says how many ingots that is: **Fed 12/24 Iron Ingots**. A golem somebody has named keeps its name.
+
+Without it, feeding a baby says how far along it is above your hotbar.
+
+## None Of Them Is A New Mob
+
+A baby is the game's own golem, smaller. Its size, health and strength are written into its own attributes and saved with it, and its size is sent to every client, so a vanilla client sees a baby at its true size with its hitbox to match.
+
+**Removing this mod leaves its babies small.** The attributes are saved on the golem, so they stay; the babies just stop growing, and stop being careful.
+
+## Pandorical
+
+Pandorical is required on the server; the mod will not load without it. It introduces the mod to players who join, and tells returning players what changed.
+
+## Development
+
+Building, the icon and the tests are in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

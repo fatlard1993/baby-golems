@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "baby-golems-gametest",
+	"version": "1.0.0",
+	"name": "Baby Golems tests",
+	"description": "Loads the mod, breeds golems of every kind, and feeds the babies until they grow.",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"justfatlard.baby_golems.gametest.SmokeTest",
+			"justfatlard.baby_golems.gametest.GolemsBreed",
+			"justfatlard.baby_golems.gametest.BabiesGrow",
+			"justfatlard.baby_golems.gametest.BabiesAreGentle"
+		]
+	},
+	"depends": {
+		"baby-golems-justfatlard": "*",
+		"fabric-client-gametest-api-v1": "*"
+	}
+}
