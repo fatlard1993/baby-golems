@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
-"""Generate Baby Golems' mod menu icon: a grown iron golem's face and a baby's beside it, under
-a heart.
+"""Generate Baby Golems' mod menu icon: a grown iron golem front-on in the
+grass under a daylight sky, its newborn at its side, a heart between them.
 
-Both faces are cut from the vanilla iron golem texture, nose and all, so the icon cannot drift from
-what the game draws. The baby is exactly half the grown one, because half is what a newborn is.
-Re-running produces identical bytes.
+Both golems are the iron golem's own model, the cubes IronGolemModel builds,
+seen from the front: every cube's front face is cut from the vanilla entity
+texture by box UV and laid down far to near. The baby is the newborn this mod
+draws on a Pandorical client: the same parts with the part transforms Shapes
+gives a baby fed nothing (a head nine tenths the size on a body half as wide
+and tall, short arms and legs), at half a grown one's height. Both are drawn at
+two pixels to a model unit, so the baby is smaller only because it is smaller
+in the game. The heart particle and the grass are vanilla's, at whole-number
+scale, as on gold-golem's icon, which this one sits beside.
+
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
+the same script generated art approach as the rest of the suite. Deterministic:
+re-running produces identical bytes. Source pixels are read straight out of the
+vanilla Minecraft jar and scaled nearest neighbour, never smoothed.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
@@ -24,7 +35,7 @@ _JAR = None
 
 
 def minecraft_version():
-    """The version this mod targets, so the sprite is cut from the same jar the
+    """The version this mod targets, so the icon is cut from the same jar the
     mod is built against rather than whatever happens to be cached."""
     path = os.path.join(HERE, "gradle.properties")
     if not os.path.exists(path):
@@ -160,7 +171,8 @@ def decode_png(data):
             elif ctype == 4:
                 row.append((out[i], out[i], out[i], out[i + 1]))
             elif ctype == 0:
-                row.append((out[i], out[i], out[i], 255))
+                a = 0 if trns and out[i] == trns[1] else 255
+                row.append((out[i], out[i], out[i], a))
             else:
                 r, g, b = palette[out[i] * 3:out[i] * 3 + 3]
                 a = trns[out[i]] if trns and out[i] < len(trns) else 255
@@ -193,66 +205,160 @@ def scale(pixels, n):
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
 
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
 
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
+def paste(canvas, sprite, left, top):
+    """Lay a sprite on the canvas, its transparent pixels left out."""
+    for y, row in enumerate(sprite):
         for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
+            if px[3] > 0 and 0 <= top + y < len(canvas) and 0 <= left + x < len(canvas[0]):
+                canvas[top + y][left + x] = px
 
 
 def crop(pixels, left, top, width, height):
     return [row[left:left + width] for row in pixels[top:top + height]]
 
 
-
-def here(path):
-    """A texture this mod ships, read from the repo rather than the jar."""
-    with open(os.path.join(HERE, path), "rb") as f:
-        return decode_png(f.read())
+def solid(width, height, colour):
+    return [[colour] * width for _ in range(height)]
 
 
-def sample(pixels, width, height):
-    """Nearest neighbour to any size, up or down. Pixel art is never smoothed."""
-    src_h, src_w = len(pixels), len(pixels[0])
-    return [[pixels[y * src_h // height][x * src_w // width] for x in range(width)]
-            for y in range(height)]
+def blank():
+    return [[CLEAR] * 128 for _ in range(128)]
 
 
-def fill(colour, size=16):
-    return [[colour] * size for _ in range(size)]
+def outline(canvas, colour):
+    """A one pixel rim round everything opaque, so a shape holds its edge when
+    the mod menu draws the icon at 32px."""
+    h, w = len(canvas), len(canvas[0])
+    out = [row[:] for row in canvas]
+    for y in range(h):
+        for x in range(w):
+            if canvas[y][x][3]:
+                continue
+            if any(0 <= y + dy < h and 0 <= x + dx < w and canvas[y + dy][x + dx][3]
+                   for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y][x] = colour
+    return out
 
 
-SKY = (30, 36, 44, 255)
-HEART = (0xE0, 0x3A, 0x4A, 255)
-FACE = (8, 8, 8, 10)     # the head's front, on the 128x128 iron golem sheet: left, top, width, height
-NOSE = (26, 2, 2, 4)     # the nose's front
-NOSE_AT = (3, 7)         # where the nose sits on the face
+SKY = (0x78, 0xA7, 0xFF, 0xFF)
+RIM = (0x14, 0x12, 0x10, 0xFF)
+UNIT = 2  # pixels to a model unit, for everything in the scene
+FEET = 116  # the row the golems' soles stand on
+HEARTS = ((59, 44, 3), (67, 16, 2))  # left, top, pixels to a texel
 
-# A pixel heart, 7 wide.
-HEART_ROWS = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
+# IronGolemModel.createBodyLayer: part -> (pivot, [(origin, size, uv, mirror)]).
+IRON_GOLEM = {
+    "head": ((0, -7, -2), [((-4, -12, -5.5), (8, 10, 8), (0, 0), False),
+                           ((-1, -5, -7.5), (2, 4, 2), (24, 0), False)]),
+    "body": ((0, -7, 0), [((-9, -2, -6), (18, 12, 11), (0, 40), False),
+                          ((-4.5, 10, -3), (9, 5, 6), (0, 70), False)]),
+    "right_arm": ((0, -7, 0), [((-13, -2.5, -3), (4, 30, 6), (60, 21), False)]),
+    "left_arm": ((0, -7, 0), [((9, -2.5, -3), (4, 30, 6), (60, 58), False)]),
+    "right_leg": ((-4, 11, 0), [((-3.5, -3, -3), (6, 16, 5), (37, 0), False)]),
+    "left_leg": ((5, 11, 0), [((-3.5, -3, -3), (6, 16, 5), (60, 0), True)]),
+}
+
+# Shapes.solve(IRON, GOLEM, 0): a newborn's part transforms, scale (x, y) and
+# y offset, worked out the same way, and the entity's size.
+NEWBORN = (0.9, 0.6, 0.55, 0.6, 0.42, 0.65, 0.45)
+NEWBORN_SIZE = 0.5
 
 
-def golem_face():
-    sheet = vanilla("entity/iron_golem/iron_golem.png")
-    face = crop(sheet, *FACE)
-    return stamp(face, crop(sheet, *NOSE), *NOSE_AT)
+def newborn_transforms():
+    head, body_x, body_y, arm_x, arm_y, leg_x, leg_y = NEWBORN
+    feet, leg_top, leg_bottom, body_top, body_bottom, head_top, head_bottom = 24, 8, 24, -9, 8, -19, -9
+    leg_offset = feet - leg_y * leg_bottom
+    leg_top_now = leg_y * leg_top + leg_offset
+    body_offset = leg_top_now - body_y * body_bottom
+    body_pivot = body_y * -7 + body_offset
+    body_top_now = body_y * body_top + body_offset
+    arm_offset = body_pivot - (-7) * arm_y
+    head_offset = body_top_now - head * head_bottom
+    top = head * head_top + head_offset
+    # Drawn larger by as much as the baby shape stands shorter, so it fills
+    # its size's full height; and that size is half a grown one's.
+    draw = (feet - top) / (feet - head_top)
+    size = NEWBORN_SIZE / draw
+    return {
+        "head": (head, head, head_offset), "body": (body_x, body_y, body_offset),
+        "right_arm": (arm_x, arm_y, arm_offset), "left_arm": (arm_x, arm_y, arm_offset),
+        "right_leg": (leg_x, leg_y, leg_offset), "left_leg": (leg_x, leg_y, leg_offset),
+    }, size
+
+
+def front_view(transforms=None, size=1.0):
+    """The golem seen straight from the front at UNIT pixels to a model unit,
+    its feet at the bottom edge and its middle at x = 0 of a layer centred on
+    it. Each cube shows its front face, which box UV puts at (u + depth,
+    v + depth), width by height; mirrored cubes flip it. A part transform
+    moves and scales a part as Pandorical does (position * scale + offset),
+    and the whole is then scaled by the entity's size about its feet. Returns
+    the arms and the rest of it as two layers, and the layer's width."""
+    skin = vanilla("entity/iron_golem/iron_golem.png")
+    faces = []
+    for name, ((px, py, pz), cubes) in IRON_GOLEM.items():
+        sx, sy, oy = (transforms or {}).get(name, (1, 1, 0))
+        for (ox, oy0, oz), (w, h, d), (u, v), mirror in cubes:
+            face = crop(skin, u + d, v + d, w, h)
+            if mirror:
+                face = [row[::-1] for row in face]
+            x0 = sx * (px + ox)
+            y0 = sy * (py + oy0) + oy
+            x1, y1 = x0 + sx * w, y0 + sy * h
+            # Scaled about the feet (y = 24), then to pixels.
+            rect = [UNIT * size * x0, UNIT * size * (y0 - 24), UNIT * size * x1, UNIT * size * (y1 - 24)]
+            faces.append((-(pz + oz), rect, face, name.endswith("arm")))
+    faces.sort(key=lambda f: f[0])
+    half = int(max(max(abs(f[1][0]), abs(f[1][2])) for f in faces) + 0.999)
+    tall = int(-min(f[1][1] for f in faces) + 0.999)
+    arms = [[CLEAR] * (2 * half) for _ in range(tall)]
+    trunk = [[CLEAR] * (2 * half) for _ in range(tall)]
+    for _, (x0, y0, x1, y1), face, arm in faces:
+        layer = arms if arm else trunk
+        left, right = round(x0) + half, round(x1) + half
+        top, bottom = round(y0) + tall, round(y1) + tall
+        h, w = len(face), len(face[0])
+        for y in range(top, bottom):
+            for x in range(left, right):
+                tu = min(w - 1, int((x + 0.5 - (x0 + half)) * w / (x1 - x0)))
+                tv = min(h - 1, int((y + 0.5 - (y0 + tall)) * h / (y1 - y0)))
+                if face[tv][tu][3]:
+                    layer[y][x] = face[tv][tu]
+    return arms, trunk, half
+
+
+def golem(transforms=None, size=1.0):
+    """A golem, its trunk rimmed over its arms. Returns it and its half width."""
+    arms, trunk, half = front_view(transforms, size)
+    sprite = [row[:] for row in arms]
+    paste(sprite, outline(trunk, RIM), 0, 0)
+    return sprite, half
 
 
 def build_icon():
-    sprite = fill(SKY, 32)
-    face = golem_face()
-    stamp(sprite, scale(face, 2), 2, 10)      # grown: 16 by 20
-    stamp(sprite, face, 21, 20)               # baby: 8 by 10, half of it
-    heart = [[HEART if c == "X" else CLEAR for c in row] for row in HEART_ROWS]
-    stamp(sprite, heart, 22, 3)
-    return scale(sprite, 4)
+    canvas = solid(128, 128, SKY)
+    figures = blank()
+    # The grown one on the left, as big as two pixels to a unit makes it: 26
+    # units wide and 43 tall, its feet in the grass.
+    grown, half = golem()
+    paste(figures, grown, 32 - half, FEET - len(grown))
+    # Its newborn on the right, at the same two pixels to a unit.
+    transforms, size = newborn_transforms()
+    baby, half = golem(transforms, size)
+    paste(figures, baby, 96 - half, FEET - len(baby))
+    paste(canvas, outline(figures, RIM), 0, 0)
+    # A heart between them, the breeding particle, and a smaller one drifting
+    # up off it.
+    for x, y, n in HEARTS:
+        paste(canvas, outline(scale(vanilla("particle/heart.png"), n), RIM), x, y)
+    # The grass they stand in, a row of grass blocks across the bottom.
+    side = scale(vanilla("block/grass_block_side.png"), 2)
+    ground = blank()
+    for x in range(0, 128, 32):
+        paste(ground, side, x, FEET)
+    paste(canvas, outline(ground, RIM), 0, 0)
+    return canvas
 
 
 if __name__ == "__main__":
