@@ -3,6 +3,10 @@
 		"Golems breed: give two grown ones a block of their metal. Their baby grows only as you feed it ingots, nine for a copper golem and twenty-four for an iron or gold one."
 	],
 	"versions": {
+		"1.1.1": [
+			"Needs Pandorical 15.22 or newer, the first that can read back another mod's model, which the gold golem's babies are built on, so an older one is refused at startup instead of failing as the server starts.",
+			"A mod menu icon: a grown iron golem front-on in the grass with its newborn beside it, at the same scale, a heart between them."
+		],
 		"1.1.0": [
 			"Baby golems are baby shaped: a big head on a short body, with stubby arms and legs, filling out into a grown golem's shape as they are fed. Seen by players with Pandorical."
 		],
