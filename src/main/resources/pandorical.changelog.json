@@ -3,6 +3,9 @@
 		"Golems breed: give two grown ones a block of their metal. Their baby grows only as you feed it ingots, nine for a copper golem and twenty-four for an iron or gold one."
 	],
 	"versions": {
+		"1.1.2": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.1": [
 			"Needs Pandorical 15.22 or newer, the first that can read back another mod's model, which the gold golem's babies are built on, so an older one is refused at startup instead of failing as the server starts.",
 			"A mod menu icon: a grown iron golem front-on in the grass with its newborn beside it, at the same scale, a heart between them."
