@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Frosty", "disguise": "minecraft:snow_golem" },
     "name": "Baby Golems",
     "icon": "minecraft:iron_golem_spawn_egg",
     "about": [
