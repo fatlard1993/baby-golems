@@ -22,7 +22,8 @@ import static justfatlard.baby_golems.gametest.Kit.check;
 
 /**
  * Two grown golems of a kind, each given a block of their metal, walk together and make a baby: for
- * the iron golem (goals), the copper golem (a brain) and the gold golem. A weathered, waxed block
+ * the iron golem (goals), the copper golem (a brain) and the gold golem. Copper golems make twins or
+ * triplets. A weathered, waxed block
  * of copper works as well as a plain one. The baby is a newborn at half size; the parents are on
  * their cooldown and take no second block. An iron golem and a gold golem in love side by side make
  * nothing, and a baby given a block does not fall in love.
@@ -84,26 +85,30 @@ public final class GolemsBreed implements FabricClientGameTest {
 					Kind kind = kinds[i];
 					String name = Kit.name(kind);
 					List<Mob> babies = babies(level, yards[i]);
-					check(babies.size() == 1, name + "s in love made " + babies.size() + " babies in " + GIVE_UP + " ticks");
+					boolean litter = kind == Kind.COPPER ? babies.size() == 2 || babies.size() == 3 : babies.size() == 1;
+					check(litter, name + "s in love made " + babies.size() + " babies in " + GIVE_UP + " ticks");
 					System.out.println("[baby-golems test] " + name + "s bred within " + bornAfter[i] + " ticks");
-					Mob baby = babies.getFirst();
-					check(baby.getType() == Kit.typeOf(kind), name + "s made a " + baby.getType());
-					check(Babies.fed(baby) == 0, name + "'s newborn has been fed " + Babies.fed(baby));
-					double grown = baby.getAttributeBaseValue(Attributes.SCALE);
-					check(Kit.near(baby.getAttributeValue(Attributes.SCALE), grown * Babies.NEWBORN),
-						name + "'s newborn is scale " + baby.getAttributeValue(Attributes.SCALE) + ", not half of " + grown);
-					check(Kit.near(baby.getHealth(), baby.getMaxHealth()), name + "'s newborn is not at full health");
-					check(Kit.near(baby.getMaxHealth(), baby.getAttributeBaseValue(Attributes.MAX_HEALTH) * Babies.NEWBORN),
-						name + "'s newborn has max health " + baby.getMaxHealth());
-					if (baby instanceof IronGolem golem) check(golem.isPlayerCreated(), name + "'s newborn is not player made");
+					for (Mob baby : babies) {
+						check(baby.entityTags().contains(Babies.TAG), name + "'s newborn is not tagged " + Babies.TAG);
+						check(baby.getType() == Kit.typeOf(kind), name + "s made a " + baby.getType());
+						check(Babies.fed(baby) == 0, name + "'s newborn has been fed " + Babies.fed(baby));
+						double grown = baby.getAttributeBaseValue(Attributes.SCALE);
+						check(Kit.near(baby.getAttributeValue(Attributes.SCALE), grown * Babies.NEWBORN),
+							name + "'s newborn is scale " + baby.getAttributeValue(Attributes.SCALE) + ", not half of " + grown);
+						check(Kit.near(baby.getHealth(), baby.getMaxHealth()), name + "'s newborn is not at full health");
+						check(Kit.near(baby.getMaxHealth(), baby.getAttributeBaseValue(Attributes.MAX_HEALTH) * Babies.NEWBORN),
+							name + "'s newborn has max health " + baby.getMaxHealth());
+						if (baby instanceof IronGolem golem) check(golem.isPlayerCreated(), name + "'s newborn is not player made");
+
+						check(!Kit.give(player, baby, blockOf(kind)).consumesAction(), name + "'s baby took a block");
+						check(!Love.inLove(baby), name + "'s baby fell in love");
+					}
 
 					for (Mob parent : grownIn(level, yards[i])) {
 						check(!Love.inLove(parent), name + " is still in love after breeding");
 						check(!Love.canFallInLove(parent), name + " can breed again straight away");
 						check(!Kit.give(player, parent, blockOf(kind)).consumesAction(), name + " took a block on its cooldown");
 					}
-					check(!Kit.give(player, baby, blockOf(kind)).consumesAction(), name + "'s baby took a block");
-					check(!Love.inLove(baby), name + "'s baby fell in love");
 				}
 				check(babies(level, yards[kinds.length]).isEmpty(), "an iron golem and a gold golem bred");
 				return null;
