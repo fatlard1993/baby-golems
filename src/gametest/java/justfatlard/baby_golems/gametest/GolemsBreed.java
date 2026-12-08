@@ -22,8 +22,8 @@ import static justfatlard.baby_golems.gametest.Kit.check;
 
 /**
  * Two grown golems of a kind, each given a block of their metal, walk together and make a baby: for
- * the iron golem (goals), the copper golem (a brain) and the gold golem. Copper golems make twins or
- * triplets. A weathered, waxed block
+ * the iron golem (goals), the copper golem (a brain) and the gold golem. Copper golems make two to
+ * four. A weathered, waxed block
  * of copper works as well as a plain one. The baby is a newborn at half size; the parents are on
  * their cooldown and take no second block. An iron golem and a gold golem in love side by side make
  * nothing, and a baby given a block does not fall in love.
@@ -85,7 +85,7 @@ public final class GolemsBreed implements FabricClientGameTest {
 					Kind kind = kinds[i];
 					String name = Kit.name(kind);
 					List<Mob> babies = babies(level, yards[i]);
-					boolean litter = kind == Kind.COPPER ? babies.size() == 2 || babies.size() == 3 : babies.size() == 1;
+					boolean litter = kind == Kind.COPPER ? babies.size() >= 2 && babies.size() <= 4 : babies.size() == 1;
 					check(litter, name + "s in love made " + babies.size() + " babies in " + GIVE_UP + " ticks");
 					System.out.println("[baby-golems test] " + name + "s bred within " + bornAfter[i] + " ticks");
 					for (Mob baby : babies) {

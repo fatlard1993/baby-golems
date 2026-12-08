@@ -24,7 +24,7 @@ A pair has to be of one kind: an iron golem and a gold golem in love side by sid
 
 ## Breeding
 
-**Use a block of the golem's metal on a grown one** and it falls in love, as an animal fed its food does: hearts over its head, for thirty seconds. Two of a kind in love within eight blocks of each other walk together and make a baby. Copper golems always make twins, and now and then (one time in ten) triplets. Then neither breeds again for five minutes, and the pair drops a little experience, as animals do.
+**Use a block of the golem's metal on a grown one** and it falls in love, as an animal fed its food does: hearts over its head, for thirty seconds. Two of a kind in love within eight blocks of each other walk together and make a baby. Copper golems make twins or triplets, and now and then (one time in twenty) quadruplets. Then neither breeds again for five minutes, and the pair drops a little experience, as animals do.
 
 The block is used up, unless you are in creative. A golem already in love, on its cooldown, or still a baby takes no block.
 
