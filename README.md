@@ -24,7 +24,7 @@ A pair has to be of one kind: an iron golem and a gold golem in love side by sid
 
 ## Breeding
 
-**Use a block of the golem's metal on a grown one** and it falls in love, as an animal fed its food does: hearts over its head, for thirty seconds. Two of a kind in love within eight blocks of each other walk together and make a baby. Then neither breeds again for five minutes, and the pair drops a little experience, as animals do.
+**Use a block of the golem's metal on a grown one** and it falls in love, as an animal fed its food does: hearts over its head, for thirty seconds. Two of a kind in love within eight blocks of each other walk together and make a baby. Copper golems always make twins, and now and then (one time in ten) triplets. Then neither breeds again for five minutes, and the pair drops a little experience, as animals do.
 
 The block is used up, unless you are in creative. A golem already in love, on its cooldown, or still a baby takes no block.
 
@@ -53,6 +53,10 @@ Growing up gives it its kind's nature back.
 ## A Baby Gold Golem Has No Gilt
 
 A gold golem mends the hurt around it by spending its gilt. A baby has none: it mends nobody, earns none back, and refuses gold nuggets and golden carrots, since it has nothing to top up. Once grown it starts holding gilt like any other, beginning from empty, so feed it if you want it mending straight away.
+
+## A Baby Copper Golem Does Not Work
+
+With [Copper Golem Workers](https://github.com/fatlard1993/copper-golem-workers) installed, a baby copper golem cannot be claimed or programmed: sneaking and using it with an empty hand only tells you it is too young to work. Once grown it is claimed and programmed like any other.
 
 ## A Baby Copper Golem Never Becomes a Statue
 

@@ -39,6 +39,12 @@ public final class Babies {
 	public static final AttachmentType<Integer> FED = AttachmentRegistry.createPersistent(
 		Identifier.fromNamespaceAndPath(Main.MOD_ID, "fed"), Codec.INT);
 
+	/**
+	 * Marks a baby to mods that do not compile against this one, and to command lines:
+	 * {@code @e[tag=baby-golems.baby]}. copper-golem-workers reads it to refuse babies programs.
+	 */
+	public static final String TAG = "baby-golems.baby";
+
 	private static final Identifier SIZE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "baby_size");
 	private static final List<Holder<Attribute>> SIZED = List.of(Attributes.SCALE, Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE);
 
@@ -87,10 +93,12 @@ public final class Babies {
 	/**
 	 * The size for how far it has grown, written into its attributes. Each modifier has a fixed id,
 	 * so saying it again replaces rather than stacks; it is said on every load as well as every
-	 * ingot, so the save follows whatever this version thinks a baby's size is.
+	 * ingot, so the save follows whatever this version thinks a baby's size is, and a baby from before
+	 * the tag existed is tagged.
 	 */
 	public static void applySize(Mob golem) {
 		if (!is(golem)) return;
+		golem.addTag(TAG);
 		AttributeModifier smaller = new AttributeModifier(SIZE, sizeAt(grown(golem)) - 1F, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
 		for (Holder<Attribute> attribute : SIZED) {
 			AttributeInstance instance = golem.getAttribute(attribute);
@@ -104,6 +112,7 @@ public final class Babies {
 	/** Grown: no longer a baby, and its own full size. */
 	static void growUp(Mob golem) {
 		golem.removeAttached(FED);
+		golem.removeTag(TAG);
 		Gentle.free(golem);
 		for (Holder<Attribute> attribute : SIZED) {
 			AttributeInstance instance = golem.getAttribute(attribute);

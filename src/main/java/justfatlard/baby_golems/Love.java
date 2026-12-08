@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Mob;
@@ -22,7 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Breeding, as animals breed: two grown golems of a kind, each given a block of their metal, look for
- * each other, walk together, and make a baby. Then neither breeds again for five minutes.
+ * each other, walk together, and make a baby; copper golems make twins, and now and then triplets.
+ * Then neither breeds again for five minutes.
  *
  * <p>Who is in love is kept here rather than on the golem: it lasts thirty seconds, and a golem
  * that unloads in the middle of it has lost nothing worth saving. The cooldown is on the golem,
@@ -40,6 +42,8 @@ public final class Love {
 	/** Near enough to breed: within this of each other, edge to edge. */
 	private static final double TOUCHING = 1.5;
 	private static final int REPATH = 10;
+	/** How often a copper litter is triplets rather than twins. */
+	static final float TRIPLETS_CHANCE = 0.1F;
 
 	/** The game time a grown golem may breed again. */
 	public static final AttachmentType<Long> READY_AT = AttachmentRegistry.createPersistent(
@@ -130,14 +134,22 @@ public final class Love {
 		mother.setAttached(READY_AT, ready);
 		father.setAttached(READY_AT, ready);
 
-		Mob baby = Babies.newbornBeside(level, mother, EntitySpawnReason.BREEDING);
-		if (baby == null) return;
-		level.addFreshEntityWithPassengers(baby);
-
-		hearts(level, baby, 7);
+		int litter = litter(Kind.of(mother), mother.getRandom());
+		for (int i = 0; i < litter; i++) {
+			Mob baby = Babies.newbornBeside(level, mother, EntitySpawnReason.BREEDING);
+			if (baby == null) return;
+			level.addFreshEntityWithPassengers(baby);
+			hearts(level, baby, 7);
+		}
 		if (level.getGameRules().get(GameRules.MOB_DROPS)) {
 			ExperienceOrb.award(level, mother.position(), mother.getRandom().nextInt(7) + 1);
 		}
+	}
+
+	/** How many babies one breeding makes. */
+	static int litter(@Nullable Kind kind, RandomSource random) {
+		if (kind != Kind.COPPER) return 1;
+		return random.nextFloat() < TRIPLETS_CHANCE ? 3 : 2;
 	}
 
 	private static void hearts(ServerLevel level, Mob golem, int count) {
