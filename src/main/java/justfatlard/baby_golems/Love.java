@@ -23,7 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Breeding, as animals breed: two grown golems of a kind, each given a block of their metal, look for
- * each other, walk together, and make a baby; copper golems make twins, and now and then triplets.
+ * each other, walk together, and make a baby; copper golems make twins or triplets, and
+ * now and then quadruplets.
  * Then neither breeds again for five minutes.
  *
  * <p>Who is in love is kept here rather than on the golem: it lasts thirty seconds, and a golem
@@ -42,8 +43,8 @@ public final class Love {
 	/** Near enough to breed: within this of each other, edge to edge. */
 	private static final double TOUCHING = 1.5;
 	private static final int REPATH = 10;
-	/** How often a copper litter is triplets rather than twins. */
-	static final float TRIPLETS_CHANCE = 0.1F;
+	/** How often a copper litter is quadruplets; otherwise it is twins or triplets, evenly. */
+	static final float QUADRUPLETS_CHANCE = 0.05F;
 
 	/** The game time a grown golem may breed again. */
 	public static final AttachmentType<Long> READY_AT = AttachmentRegistry.createPersistent(
@@ -149,7 +150,8 @@ public final class Love {
 	/** How many babies one breeding makes. */
 	static int litter(@Nullable Kind kind, RandomSource random) {
 		if (kind != Kind.COPPER) return 1;
-		return random.nextFloat() < TRIPLETS_CHANCE ? 3 : 2;
+		if (random.nextFloat() < QUADRUPLETS_CHANCE) return 4;
+		return 2 + random.nextInt(2);
 	}
 
 	private static void hearts(ServerLevel level, Mob golem, int count) {
