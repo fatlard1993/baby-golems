@@ -3,6 +3,9 @@
 		"Golems breed: give two grown ones a block of their metal. Their baby grows only as you feed it ingots, nine for a copper golem and twenty-four for an iron or gold one."
 	],
 	"versions": {
+		"1.1.5": [
+			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.4": [
 			"Copper golems breed twins, and one time in ten triplets.",
 			"Copper golems breed twins or triplets evenly, and one time in twenty quadruplets."
