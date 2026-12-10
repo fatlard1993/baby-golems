@@ -22,6 +22,10 @@ public class Main implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// Their attachments register as the classes load, and must be registered before the first
+		// golem is read from a save, which is before anything else here would load them.
+		Babies.init();
+		Love.init();
 		Feeding.register();
 		ServerTickEvents.END_LEVEL_TICK.register(Love::tick);
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> Shapes.register());

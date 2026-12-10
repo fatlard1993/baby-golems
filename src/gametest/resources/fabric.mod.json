@@ -8,6 +8,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
+			"justfatlard.baby_golems.gametest.AttachmentsRegisteredAtStart",
 			"justfatlard.baby_golems.gametest.SmokeTest",
 			"justfatlard.baby_golems.gametest.GolemsBreed",
 			"justfatlard.baby_golems.gametest.BabiesGrow",
