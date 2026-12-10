@@ -40,6 +40,13 @@ public final class Babies {
 		Identifier.fromNamespaceAndPath(Main.MOD_ID, "fed"), Codec.INT);
 
 	/**
+	 * Loads the class, which is what registers {@link #FED}. It must happen at init: a golem read
+	 * from a save before then has its fed count thrown away as an unknown attachment, and is no
+	 * longer a baby.
+	 */
+	static void init() {}
+
+	/**
 	 * Marks a baby to mods that do not compile against this one, and to command lines:
 	 * {@code @e[tag=baby-golems.baby]}. copper-golem-workers reads it to refuse babies programs.
 	 */

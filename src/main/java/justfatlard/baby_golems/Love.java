@@ -50,6 +50,12 @@ public final class Love {
 	public static final AttachmentType<Long> READY_AT = AttachmentRegistry.createPersistent(
 		Identifier.fromNamespaceAndPath(Main.MOD_ID, "ready_at"), Codec.LONG);
 
+	/**
+	 * Loads the class, which is what registers {@link #READY_AT}. It must happen at init, or a
+	 * golem read from a save before then forgets its cooldown.
+	 */
+	static void init() {}
+
 	/** Golems in love, and the ticks they have left. */
 	private static final Map<Mob, Integer> IN_LOVE = new IdentityHashMap<>();
 
