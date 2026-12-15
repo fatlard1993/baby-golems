@@ -1,7 +1,7 @@
 {
 	"group": "Creatures",
 	"overview": [
-		"Golems breed: give two grown ones a block of their metal. Their baby grows only as you feed it ingots, nine for a copper golem and twenty-four for an iron or gold one."
+		"Golems breed: give two grown ones a block of their metal. Their baby grows only as you feed it ingots, nine for a copper golem and twenty-four for an iron or gold one, and a baby copper golem never sets into a statue, so nothing fed to it is lost."
 	],
 	"versions": {
 		"1.1.6": [
