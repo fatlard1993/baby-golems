@@ -4,11 +4,7 @@ Golems breed. Give two grown ones a block of their metal and they walk together 
 
 ![Iron, copper and gold golems in three groups, each a newborn, a half-grown baby and a grown one standing side by side, smallest to largest](screenshots/baby-golems.png)
 
-## What This Mod Does
-
 A golem has always been something you build, never something that comes from another golem. This lets the ones you have make more, the way animals do, at a price in metal: a block to each parent, then a baby that stays small until it has eaten its way to full size.
-
-Server-side. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw. A player with Pandorical sees more, a baby's shape as well as its size.
 
 ## Which Golems
 
@@ -74,22 +70,26 @@ Without it, feeding a baby says how far along it is above your hotbar.
 
 A baby is not a grown golem shrunk. Like a baby animal it has a big head on a short, narrow body, with stubby arms and legs, and fills out into its kind's own shape as it grows: slowly at first, so one halfway to its size still looks like a baby, then faster over the last ingots. It is the golem's own model with its parts resized, so it keeps its texture, its cracks, its flower and every way it moves.
 
-This is drawn by Pandorical, so a player needs Pandorical installed to see it. Without it a player sees the baby at its true size, in a grown golem's shape.
+## For server owners
 
-## None Of Them Is A New Mob
+Server-side. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw. A player with Pandorical sees more, a baby's shape as well as its size.
+
+### None Of Them Is A New Mob
 
 A baby is the game's own golem, smaller. Its size, health and strength are written into its own attributes and saved with it, and its size is sent to every client, so a vanilla client sees a baby at its true size with its hitbox to match.
 
 **Removing this mod leaves its babies small.** The attributes are saved on the golem, so they stay; the babies just stop growing, and stop being careful.
 
-## Pandorical
+### Pandorical
 
 Pandorical is required on the server; the mod will not load without it. It introduces the mod to players who join, and tells returning players what changed.
 
-## Development
+A baby's shape is drawn by Pandorical, so a player needs Pandorical installed to see it. Without it a player sees the baby at its true size, in a grown golem's shape.
+
+### Development
 
 Building, the icon and the tests are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
