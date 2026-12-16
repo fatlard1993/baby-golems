@@ -10,9 +10,6 @@
 		"1.1.6": [
 			"Baby golems stay babies, and parents keep their breeding cooldown, across a server restart; the first golems loaded used to lose both."
 		],
-		"1.1.5": [
-			"Runs on Minecraft 26.4."
-		],
 		"1.1.4": [
 			"Copper golems breed twins or triplets evenly, and one time in twenty quadruplets."
 		],
