@@ -8,7 +8,7 @@ Golems breed. Give two grown ones a block of their metal and they walk together 
 
 A golem has always been something you build, never something that comes from another golem. This lets the ones you have make more, the way animals do, at a price in metal: a block to each parent, then a baby that stays small until it has eaten its way to full size.
 
-## Which Golems
+## Which golems
 
 | Golem | Breeds on | Grows on | Ingots to grow |
 |---|---|---|---|
@@ -30,7 +30,7 @@ The block is used up, unless you are in creative. A golem already in love, on it
 
 A bred or hatched iron or gold golem counts as player made, the same as one you built: it never turns on a player, and a village does not count it among the golems it raised.
 
-## Growing Up
+## Growing up
 
 **A baby does not grow by itself.** It is born at half a grown one's size, with half its health and half its strength, and stays that way until it is fed.
 
@@ -40,7 +40,7 @@ An iron ingot given to a baby iron golem grows it instead of only mending it, an
 
 **A baby with no room to grow refuses the ingot.** Under a ceiling or against a wall it would grow into the blocks and suffocate, so it keeps its size and you keep the ingot, and it says so.
 
-## A Baby Does Not Fight
+## A baby does not fight
 
 A baby golem is passive. It takes no target of any kind: a baby iron golem does not hunt monsters, defend its village or hit back when struck, and a baby gold golem fights nothing either. It keeps away from monsters that come within ten blocks, and runs when it is hurt, the way a baby animal does.
 
@@ -48,19 +48,19 @@ Zombies still go after iron golems, babies included, which is what the running i
 
 Growing up gives it its kind's nature back.
 
-## A Baby Gold Golem Has No Gilt
+## A baby gold golem has no gilt
 
 A gold golem mends the hurt around it by spending its gilt. A baby has none: it mends nobody, earns none back, and refuses gold nuggets and golden carrots, since it has nothing to top up. Once grown it starts holding gilt like any other, beginning from empty, so feed it if you want it mending straight away.
 
-## A Baby Copper Golem Does Not Work
+## A baby copper golem does not work
 
 With [Copper Golem Workers](https://github.com/fatlard1993/copper-golem-workers) installed, a baby copper golem cannot be claimed or programmed: sneaking and using it with an empty hand only tells you it is too young to work. Once grown it is claimed and programmed like any other.
 
-## A Baby Copper Golem Never Becomes a Statue
+## A baby copper golem never becomes a statue
 
 It still oxidizes, but it never sets into a statue the way a fully oxidized copper golem can. A statue keeps only a golem's name, so the one that came back out of it under an axe would be a grown golem, and every ingot fed to the baby would be lost.
 
-## Looking At One
+## Looking at one
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, the card calls it a baby (**Baby Iron Golem**, **Baby Copper Golem**, **Baby Gold Golem**), draws how far it has grown as a green bar over its health, the green the card uses for a growing crop, and says how many ingots that is: **Fed 12/24 Iron Ingots**. A golem somebody has named keeps its name.
 
@@ -68,15 +68,15 @@ With [block-tip](https://github.com/fatlard1993/block-tip) installed, the card c
 
 Without it, feeding a baby says how far along it is above your hotbar.
 
-## Baby Shaped
+## Baby shaped
 
 A baby is not a grown golem shrunk. Like a baby animal it has a big head on a short, narrow body, with stubby arms and legs, and fills out into its kind's own shape as it grows: slowly at first, so one halfway to its size still looks like a baby, then faster over the last ingots. It is the golem's own model with its parts resized, so it keeps its texture, its cracks, its flower and every way it moves.
 
 ## For server owners
 
-Server-side. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw. A player with Pandorical sees more, a baby's shape as well as its size.
+Server-side, with [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) beside it. Players need nothing installed: a baby's size travels as one of the game's own attributes, which every client already knows how to draw. A player with Pandorical sees more, a baby's shape as well as its size.
 
-### None Of Them Is A New Mob
+### None of them is a new mob
 
 A baby is the game's own golem, smaller. Its size, health and strength are written into its own attributes and saved with it, and its size is sent to every client, so a vanilla client sees a baby at its true size with its hitbox to match.
 
