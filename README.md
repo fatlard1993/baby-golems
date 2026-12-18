@@ -1,5 +1,7 @@
 # Baby Golems
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/baby-golems"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Golems breed. Give two grown ones a block of their metal and they walk together and make a baby, which grows only as you feed it ingots.
 
 ![Iron, copper and gold golems in three groups, each a newborn, a half-grown baby and a grown one standing side by side, smallest to largest](screenshots/baby-golems.png)
